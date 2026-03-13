@@ -289,6 +289,71 @@ $_ENV['Clash_Group_Config'] = [
             ],
         ],
     ],
+    'rule-providers' => [
+        'ChinaDomain' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/china_domain.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/China/China.yaml',
+            'interval' => 86400,
+        ],
+        'ChinaIP' => [
+            'type' => 'http',
+            'behavior' => 'ipcidr',
+            'path' => './ruleset/china_ip.yaml',
+            'url' => 'https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/cncidr.txt',
+            'interval' => 86400,
+        ],
+        'Microsoft' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/microsoft.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml',
+            'interval' => 86400,
+        ],
+        'Apple' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/apple.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml',
+            'interval' => 86400,
+        ],
+        'Telegram' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/telegram.yaml',
+            'url' => 'https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Telegram.yaml',
+            'interval' => 86400,
+        ],
+        'Netflix' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/netflix.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml',
+            'interval' => 86400,
+        ],
+        'GlobalMedia' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/global_media.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GlobalMedia/GlobalMedia.yaml',
+            'interval' => 86400,
+        ],
+        'ChinaMedia' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/china_media.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMedia/ChinaMedia.yaml',
+            'interval' => 86400,
+        ],
+        'Advertising' => [
+            'type' => 'http',
+            'behavior' => 'classical',
+            'path' => './ruleset/advertising.yaml',
+            'url' => 'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Advertising/Advertising.yaml',
+            'interval' => 86400,
+        ],
+    ],
     'rules' => [
         // 全球直连
         'DOMAIN-KEYWORD,Thunder,🎯 Direct',
@@ -312,9 +377,9 @@ $_ENV['Clash_Group_Config'] = [
         'DST-PORT,8888,🎯 Direct',
         'DST-PORT,9000,🎯 Direct',
         'DST-PORT,9999,🎯 Direct',
-        'GEOIP,cn,🎯 Direct',
+        'RULE-SET,ChinaIP,🎯 Direct,no-resolve',
         'GEOIP,private,🎯 Direct,no-resolve',
-        'GEOSITE,cn,🎯 Direct',
+        'RULE-SET,ChinaDomain,🎯 Direct',
         'PROCESS-NAME,DownloadService,🎯 Direct',
         'PROCESS-NAME,Folx,🎯 Direct',
         'PROCESS-NAME,Motrix,🎯 Direct',
@@ -329,22 +394,19 @@ $_ENV['Clash_Group_Config'] = [
         'PROCESS-NAME,qbittorrent,🎯 Direct',
         'PROCESS-NAME,uTorrent,🎯 Direct',
         // Microsoft
-        'GEOSITE,microsoft,Ⓜ️ Microsoft',
+        'RULE-SET,Microsoft,Ⓜ️ Microsoft',
         // Apple
-        'GEOSITE,apple,🍎 Apple',
+        'RULE-SET,Apple,🍎 Apple',
         // Telegram
-        'GEOIP,telegram,📲 Telegram',
-        'GEOSITE,telegram,📲 Telegram',
+        'RULE-SET,Telegram,📲 Telegram',
         // Netflix
-        'GEOIP,netflix,🎥 Netflix',
-        'GEOSITE,netflix,🎥 Netflix',
+        'RULE-SET,Netflix,🎥 Netflix',
         // 国外媒体
-        'GEOSITE,category-media,🌍 主流媒体',
+        'RULE-SET,GlobalMedia,🌍 主流媒体',
         // 中国媒体
-        'GEOSITE,category-media-cn,🇨🇳 中国媒体',
+        'RULE-SET,ChinaMedia,🇨🇳 中国媒体',
         // 广告拦截
-        'GEOIP,ad,⛔️ 广告拦截',
-        'GEOSITE,category-ads-all,⛔️ 广告拦截',
+        'RULE-SET,Advertising,⛔️ 广告拦截',
         // :)
         // https://github.com/hoshsadiq/adblock-nocoin-list
         'DOMAIN-SUFFIX,1q2w3.fun,🛑 Block',

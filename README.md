@@ -32,3 +32,28 @@ requires the following programs to be installed and run normally:
 ## License
 
 [MIT License](blob/dev/LICENSE)
+
+## Changelog
+
+### 2026-03-13
+
+- 修复 `clash` 订阅在新版 Clash Pro 中 `GEOSITE` 不兼容问题，改为 `RULE-SET + rule-providers` 规则方案。
+  - `config/appprofile.php`
+- 修复 `rule provider Telegram error: unsupported rule type IP-ASN` 兼容问题，替换 Telegram 规则源为不含 `IP-ASN` 的 provider。
+  - `config/appprofile.php`
+- 修复 `Payment.php` 中 Stripe 未定义数组键告警。
+  - `src/Services/Payment.php`
+
+### 2024-04-24
+
+- 修复 Stripe 支付流程。
+  - `src/Services/Gateway/Stripe.php`
+  - `resources/views/tabler/gateway/stripe.tpl`
+- 调整节点检测失败提示。
+  - `src/Middleware/NodeToken.php`
+
+### 2024-04-23
+
+- 修复支付宝当面付流程。
+  - `src/Services/Gateway/AlipayF2F.php`
+  - `resources/views/tabler/gateway/f2f.tpl`
