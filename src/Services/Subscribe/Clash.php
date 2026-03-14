@@ -74,7 +74,9 @@ final class Clash extends Base
                     $tuic_port = $node_custom_config['offset_port_user'] ??
                         ($node_custom_config['offset_port_node'] ?? 443);
                     $host = $node_custom_config['host'] ?? '';
+                    $host = is_string($host) ? trim($host) : '';
                     $congestion_control = $node_custom_config['congestion_control'] ?? 'bbr';
+                    $sni = $host === '' ? $node_raw->server : $host;
                     // Only Clash.Meta core has TUIC support
                     // Tuic V5 Only
                     $node = [
@@ -84,7 +86,7 @@ final class Clash extends Base
                         'port' => (int) $tuic_port,
                         'password' => $user->passwd,
                         'uuid' => $user->uuid,
-                        'sni' => $host,
+                        'sni' => $sni,
                         'congestion-controller' => $congestion_control,
                         'reduce-rtt' => true,
                     ];
@@ -98,8 +100,13 @@ final class Clash extends Base
                     $network = $node_custom_config['network'] ?? '';
                     $host = $node_custom_config['header']['request']['headers']['Host'][0] ??
                         $node_custom_config['host'] ?? '';
+                    $host = is_string($host) ? trim($host) : '';
                     $allow_insecure = $node_custom_config['allow_insecure'] ?? false;
                     $tls = $security === 'tls';
+                    $servername = $host;
+                    if ($tls && $servername === '') {
+                        $servername = $node_raw->server;
+                    }
                     // Clash 特定配置
                     $udp = $node_custom_config['udp'] ?? true;
                     $ws_opts = $node_custom_config['ws-opts'] ?? $node_custom_config['ws_opts'] ?? null;
@@ -122,13 +129,15 @@ final class Clash extends Base
                         'udp' => (bool) $udp,
                         'tls' => $tls,
                         'skip-cert-verify' => (bool) $allow_insecure,
-                        'servername' => $host,
                         'network' => $network,
                         'ws-opts' => $ws_opts,
                         'h2-opts' => $h2_opts,
                         'http-opts' => $http_opts,
                         'grpc-opts' => $grpc_opts,
                     ];
+                    if ($servername !== '') {
+                        $node['servername'] = $servername;
+                    }
 
                     break;
                 case 14:
@@ -136,7 +145,9 @@ final class Clash extends Base
                         ($node_custom_config['offset_port_node'] ?? 443);
                     $network = $node_custom_config['header']['type'] ?? $node_custom_config['network'] ?? 'tcp';
                     $host = $node_custom_config['host'] ?? '';
+                    $host = is_string($host) ? trim($host) : '';
                     $allow_insecure = $node_custom_config['allow_insecure'] ?? false;
+                    $sni = $host === '' ? $node_raw->server : $host;
                     // Clash 特定配置
                     $udp = $node_custom_config['udp'] ?? true;
                     $ws_opts = $node_custom_config['ws-opts'] ?? $node_custom_config['ws_opts'] ?? null;
@@ -150,7 +161,7 @@ final class Clash extends Base
                         'name' => $node_raw->name,
                         'type' => 'trojan',
                         'server' => $node_raw->server,
-                        'sni' => $host,
+                        'sni' => $sni,
                         'port' => (int) $trojan_port,
                         'password' => $user->uuid,
                         'network' => $network,
