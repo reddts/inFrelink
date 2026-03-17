@@ -35,6 +35,17 @@ requires the following programs to be installed and run normally:
 
 ## Changelog
 
+### 2026-03-17
+
+- 修复 `/mod_mu/nodes/{id}/info` 在 `custom_config` 为空、空字符串或非法 JSON 时可能触发的 500 错误。
+  - `src/Controllers/WebAPI/NodeController.php`
+- 修复 `/mod_mu/users` 在 Shadowsocks 2022 节点下读取空 `custom_config` 可能触发的 500 错误。
+  - `src/Controllers/WebAPI/UserController.php`
+- 调整 WebAPI 的 ETag 生成逻辑，`xxh64` 不可用时自动回退到 `sha256`，避免因服务器哈希算法支持不足导致 500。
+  - `src/Utils/ResponseHelper.php`
+- 修复 `/mod_mu/*` 请求未携带 `key` 或 `key` 为空时继续执行的问题，改为稳定返回 `401 Invalid request, empty ApiKey.`。
+  - `src/Middleware/NodeToken.php`
+
 ### 2026-03-13
 
 - 修复 `clash` 订阅在新版 Clash Pro 中 `GEOSITE` 不兼容问题，改为 `RULE-SET + rule-providers` 规则方案。
