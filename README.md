@@ -29,6 +29,8 @@ requires the following programs to be installed and run normally:
 
 服务端为本开源包 节点用XRARY  其他类型的节点服务正在尝试，感兴趣的折腾 不想折腾的 直接移步 <a href="https://www.frelink.top">frelink</a> 看看演示站效果或使用
 
+init_xrayr_acme.sh 文件用于单机获取证书，如果使用 cert_auto_api 则不需要使用
+
 ## License
 
 [MIT License](blob/dev/LICENSE)
