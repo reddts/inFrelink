@@ -10,8 +10,9 @@ use App\Utils\ResponseHelper;
 use Psr\Http\Message\ResponseInterface;
 use Slim\Http\Response;
 use Slim\Http\ServerRequest;
+use function is_array;
+use function is_string;
 use function json_decode;
-use const JSON_UNESCAPED_SLASHES;
 use const VERSION;
 
 final class NodeController extends BaseController
@@ -32,11 +33,17 @@ final class NodeController extends BaseController
             return ResponseHelper::error($response, 'Node is not enabled.');
         }
 
+        $customConfig = [];
+        if (is_string($node->custom_config) && $node->custom_config !== '') {
+            $decodedCustomConfig = json_decode($node->custom_config, true);
+            $customConfig = is_array($decodedCustomConfig) ? $decodedCustomConfig : [];
+        }
+
         $data = [
             'node_speedlimit' => $node->node_speedlimit,
             'sort' => $node->sort,
             'server' => $node->server,
-            'custom_config' => json_decode($node->custom_config, true, JSON_UNESCAPED_SLASHES),
+            'custom_config' => $customConfig,
             'type' => 'SSPanel-UIM',
             'version' => VERSION,
         ];

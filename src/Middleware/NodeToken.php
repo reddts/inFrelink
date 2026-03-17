@@ -23,11 +23,11 @@ final class NodeToken implements MiddlewareInterface
     {
         $key = $request->getQueryParams()['key'] ?? null;
 
-        if ($key === null) {
-            /*return AppFactory::determineResponseFactory()->createResponse(401)->withJson([
+        if ($key === null || $key === '') {
+            return AppFactory::determineResponseFactory()->createResponse(401)->withJson([
                 'ret' => 0,
-                'msg' => 'Invalid request,empty ApiKey.',
-            ]);*/
+                'msg' => 'Invalid request, empty ApiKey.',
+            ]);
         }
 
         $antiXss = new AntiXSS();

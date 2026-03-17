@@ -20,6 +20,7 @@ use Slim\Http\ServerRequest;
 use function count;
 use function date;
 use function is_array;
+use function is_string;
 use function json_decode;
 use function time;
 
@@ -109,7 +110,10 @@ final class UserController extends BaseController
             }
 
             if ($node->sort === 1) {
-                $method = json_decode($node->custom_config)->method ?? '2022-blake3-aes-128-gcm';
+                $nodeCustomConfig = is_string($node->custom_config) && $node->custom_config !== ''
+                    ? json_decode($node->custom_config)
+                    : null;
+                $method = $nodeCustomConfig->method ?? '2022-blake3-aes-128-gcm';
                 $user_pk = Tools::genSs2022UserPk($user_raw->passwd, $method);
 
                 if (! $user_pk) {

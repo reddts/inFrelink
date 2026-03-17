@@ -8,6 +8,8 @@ use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Slim\Http\Response;
 use function hash;
+use function hash_algos;
+use function in_array;
 use function json_encode;
 
 final class ResponseHelper
@@ -41,7 +43,8 @@ final class ResponseHelper
         ResponseInterface $response,
         array $data
     ): ResponseInterface {
-        $etag = 'W/"' . hash('xxh64', (string) json_encode($data)) . '"';
+        $algo = in_array('xxh64', hash_algos(), true) ? 'xxh64' : 'sha256';
+        $etag = 'W/"' . hash($algo, (string) json_encode($data)) . '"';
 
         if ($etag === $request->getHeaderLine('If-None-Match')) {
             return $response->withStatus(304);
