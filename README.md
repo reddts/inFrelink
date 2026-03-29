@@ -37,6 +37,13 @@ init_xrayr_acme.sh 文件用于单机获取证书，如果使用 cert_auto_api �
 
 ## Changelog
 
+### 2026-03-29
+
+- 修复用户中心登录页在输入错误邮箱或密码时无提示的问题，改为在页面内稳定显示失败信息。
+  - `resources/views/tabler/auth/login.tpl`
+- 为用户中心登录页的密码输入框增加显示/隐藏密码图标。
+  - `resources/views/tabler/auth/login.tpl`
+
 ### 2026-03-17
 
 - 修复 `/mod_mu/nodes/{id}/info` 在 `custom_config` 为空、空字符串或非法 JSON 时可能触发的 500 错误。

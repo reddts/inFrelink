@@ -11,6 +11,7 @@
         <div class="card card-md">
             <div class="card-body">
                 <h2 class="card-title text-center mb-4">登录到用户中心</h2>
+                <div id="login-error" class="alert alert-danger d-none" role="alert"></div>
                 <div class="mb-3">
                     <label class="form-label">邮箱</label>
                     <input id="email" type="email" class="form-control">
@@ -24,6 +25,12 @@
                     </label>
                     <div class="input-group input-group-flat">
                         <input id="password" type="password" class="form-control" autocomplete="off">
+                        <span class="input-group-text">
+                            <a id="toggle-password" href="#" class="link-secondary" title="显示密码"
+                               aria-label="显示密码">
+                                <i id="toggle-password-icon" class="ti ti-eye"></i>
+                            </a>
+                        </span>
                     </div>
                 </div>
                 <div class="mb-2">
@@ -44,7 +51,7 @@
                     </div>
                 </div>
                 <div class="form-footer">
-                    <button class="btn btn-primary w-100"
+                    <button id="login-submit" type="button" class="btn btn-primary w-100"
                             hx-post="/auth/login" hx-swap="none" hx-vals='js:{
                                 {if $public_setting['enable_login_captcha']}
                                     {include file='captcha/ajax.tpl'}
@@ -68,5 +75,79 @@
 {if $public_setting['enable_login_captcha']}
     {include file='captcha/js.tpl'}
 {/if}
+
+<script>
+    (function () {
+        const loginButton = document.getElementById('login-submit');
+        const loginError = document.getElementById('login-error');
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('toggle-password');
+        const togglePasswordIcon = document.getElementById('toggle-password-icon');
+
+        function showLoginError(message) {
+            loginError.textContent = message;
+            loginError.classList.remove('d-none');
+        }
+
+        function hideLoginError() {
+            loginError.textContent = '';
+            loginError.classList.add('d-none');
+        }
+
+        htmx.on('htmx:beforeRequest', function (evt) {
+            if (evt.detail.elt !== loginButton) {
+                return;
+            }
+
+            hideLoginError();
+        });
+
+        htmx.on('htmx:afterRequest', function (evt) {
+            if (evt.detail.elt !== loginButton ||
+                evt.detail.xhr.getResponseHeader('HX-Redirect')) {
+                return;
+            }
+
+            let response;
+
+            try {
+                response = JSON.parse(evt.detail.xhr.responseText);
+            } catch (error) {
+                showLoginError('登录失败，请稍后重试。');
+                return;
+            }
+
+            if (response.ret !== 1) {
+                showLoginError(response.msg || '登录失败，请检查输入后重试。');
+            }
+        });
+
+        htmx.on('htmx:responseError', function (evt) {
+            if (evt.detail.elt !== loginButton) {
+                return;
+            }
+
+            showLoginError('登录请求失败，请稍后重试。');
+        });
+
+        htmx.on('htmx:sendError', function (evt) {
+            if (evt.detail.elt !== loginButton) {
+                return;
+            }
+
+            showLoginError('网络异常，请检查连接后重试。');
+        });
+
+        togglePassword.addEventListener('click', function (evt) {
+            evt.preventDefault();
+
+            const isPasswordVisible = passwordInput.type === 'text';
+            passwordInput.type = isPasswordVisible ? 'password' : 'text';
+            togglePasswordIcon.className = isPasswordVisible ? 'ti ti-eye' : 'ti ti-eye-off';
+            togglePassword.title = isPasswordVisible ? '显示密码' : '隐藏密码';
+            togglePassword.setAttribute('aria-label', isPasswordVisible ? '显示密码' : '隐藏密码');
+        });
+    })();
+</script>
 
 {include file='footer.tpl'}
